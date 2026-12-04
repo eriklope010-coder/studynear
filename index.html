@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171311">
+<meta name="description" content="STUDIA AI — tu espacio personal para aprender mejor.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>STUDIA AI</title>
+<style>
+:root{--bg:#171311;--panel:#211b18;--panel2:#2a211d;--line:#40332c;--text:#f7efe7;--muted:#b9a99d;--gold:#e8b96d;--gold2:#f4d49b;--green:#69c28c;--red:#e77b72;--blue:#8eb8e8;--shadow:0 16px 40px #09070670}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#48301e55,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:94px}
+header{padding:22px 20px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border:1px solid #b98c4d;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:linear-gradient(145deg,#443020,#211813);box-shadow:0 5px 20px #0005}
+.brand strong{display:block;font-size:17px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:11px}.avatar{width:38px;height:38px;border-radius:50%;background:#4a3425;color:var(--gold2);display:grid;place-items:center;border:1px solid #87633d;font-weight:700}
+main{padding:10px 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:29px;line-height:1.12;margin:7px 0 7px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 12px}p{margin:0;color:var(--muted)}
+.hero{padding:20px;border:1px solid #6b4c31;border-radius:25px;background:linear-gradient(135deg,#38291f,#211a17 65%,#302219);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-65px;top:-75px;background:#d6a45a18;filter:blur(2px)}
+.hero p{max-width:280px}.hero-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.btn{padding:12px 15px;border-radius:14px;font-weight:700;background:var(--gold);color:#25190e;box-shadow:0 5px 18px #dca95a25}
+.btn.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--text);box-shadow:none}.btn.small{padding:9px 12px;font-size:13px}
+.section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.textbtn{color:var(--gold);background:none;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.card{background:linear-gradient(145deg,#2b221e,#211a17);border:1px solid var(--line);border-radius:19px;padding:15px;box-shadow:0 8px 22px #0002}
+.tile{min-height:122px;text-align:left;color:var(--text);transition:transform .18s,border-color .18s}.tile:active,.btn:active{transform:scale(.97)}.tile .ico{font-size:23px;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.subject{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:9px;background:#ffffff06;border:1px solid var(--line);border-radius:16px}.subject .dot{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:#9c7bd52b}.subject b{display:block}.subject small{color:var(--muted)}.subject .arrow{margin-left:auto;color:var(--gold)}
+.progress{height:7px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#bd8745,var(--gold2));border-radius:9px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#191412ed;backdrop-filter:blur(18px);border-top:1px solid #45352b;z-index:5}
+.nav{background:none;color:#9e9086;padding:7px 3px;border-radius:12px;font-size:10px}.nav span{display:block;font-size:19px;margin-bottom:2px}.nav.active{color:var(--gold2);background:#d6a75b17}
+.view{display:none}.view.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#171311;color:var(--text);outline:none;margin:7px 0 12px}textarea{min-height:145px;resize:vertical}label{font-size:13px;color:var(--muted);font-weight:650}
+.listitem{padding:14px;border:1px solid var(--line);border-radius:15px;background:#ffffff06;margin:9px 0}.listitem b{display:block}.listitem small{color:var(--muted)}
+.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#d6a75b1a;color:var(--gold2);font-size:11px;font-weight:700}
+.notice{padding:12px;border-radius:14px;background:#d6a75b14;border:1px solid #8a653d;color:#e8c99b;font-size:13px;margin:12px 0}
+.quiz-option{width:100%;text-align:left;padding:14px;margin:6px 0;border-radius:14px;background:#ffffff08;border:1px solid var(--line);color:var(--text)}
+.quiz-option.correct{border-color:var(--green);background:#69c28c1b}.quiz-option.wrong{border-color:var(--red);background:#e77b721b}
+.feedback{padding:14px;border-radius:15px;margin-top:12px;animation:fade .25s}.feedback.good{background:#69c28c18;border:1px solid #69c28c77}.feedback.bad{background:#e77b7218;border:1px solid #e77b7277}
+.flash{min-height:210px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;background:linear-gradient(145deg,#3b2b21,#211a17);border:1px solid #795632;border-radius:22px;margin:15px 0}
+.flash .answer{display:none}.flash.revealed .question{display:none}.flash.revealed .answer{display:block}
+.empty{text-align:center;padding:28px 15px;color:var(--muted)}.empty .big{font-size:35px;margin-bottom:9px}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f2d19a;color:#26190d;padding:11px 17px;border-radius:30px;font-weight:750;z-index:10;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:520px){body{padding:18px 0}.app{border:1px solid #3c3028;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);min-height:calc(100vh - 36px)}.bottom{bottom:18px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div><div><strong>STUDIA AI</strong><small>Tu espacio para aprender mejor</small></div></div><div class="avatar" id="avatar">E</div></header>
+<main>
+<section class="view active" id="home">
+<div class="hero"><div class="eyebrow">TU RINCÓN DE ESTUDIO</div><h1>Un paso más.<br>Lo estás haciendo bien.</h1><p>Organiza tus apuntes, practica y aprende a tu ritmo.</p><div class="hero-actions"><button class="btn" onclick="go('notes')">＋ Añadir apuntes</button><button class="btn secondary" onclick="go('practice')">Practicar ahora</button></div></div>
+<div class="section"><div class="section-head"><h2>¿Qué te apetece hacer?</h2></div><div class="grid">
+<button class="tile" onclick="go('notes')"><div class="ico">📚</div><b>Mis apuntes</b><small>Guarda tu material</small></button>
+<button class="tile" onclick="go('cards')"><div class="ico">🗂️</div><b>Tarjetas</b><small>Repasa conceptos</small></button>
+<button class="tile" onclick="go('practice')"><div class="ico">✍️</div><b>Cuestionarios</b><small>Ponte a prueba</small></button>
+<button class="tile" onclick="go('progress')"><div class="ico">🌱</div><b>Mi progreso</b><small>Pequeños logros</small></button>
+</div></div>
+<div class="section"><div class="section-head"><h2>Tu espacio de estudio</h2><span class="pill" id="countPill">0 apuntes</span></div><div class="card"><div class="row"><div><b id="homeCount">Empieza por tu primer apunte</b><p style="font-size:12px;margin-top:4px">Cada sesión cuenta. Sin prisas.</p></div><div style="font-size:28px">☕</div></div><div class="progress"><span id="homeProgress" style="width:0%"></span></div></div></div>
+</section>
+<section class="view" id="notes"><div class="eyebrow">TU BIBLIOTECA</div><h1>Mis apuntes</h1><p>Guarda texto de tus clases y conviértelo en material de repaso.</p>
+<div class="card" style="margin-top:17px"><label for="noteTitle">Nombre del tema</label><input id="noteTitle" placeholder="Ej. La Revolución Industrial"><label for="noteSubject">Asignatura</label><input id="noteSubject" placeholder="Ej. Historia"><label for="noteBody">Pega aquí tus apuntes</label><textarea id="noteBody" placeholder="Pega el contenido de tus apuntes..."></textarea><div class="notice">Esta primera versión guarda tus apuntes en este dispositivo. La importación directa de PDF/DOCX y la IA conectada se incorporarán en la siguiente fase.</div><button class="btn" style="width:100%" onclick="saveNote()">Guardar apuntes</button></div>
+<div class="section"><h2>Guardados</h2><div id="noteList"></div></div>
+</section>
+<section class="view" id="cards"><div class="eyebrow">MEMORIA ACTIVA</div><h1>Tarjetas de estudio</h1><p>Una pregunta cada vez. Toca la tarjeta para descubrir la respuesta.</p>
+<div class="card" style="margin-top:16px"><label>Crear una tarjeta</label><input id="cardQ" placeholder="Pregunta o concepto"><textarea id="cardA" style="min-height:85px" placeholder="Respuesta breve"></textarea><button class="btn small" onclick="addCard()">Añadir tarjeta</button></div>
+<div id="flashArea"></div><div class="row"><button class="btn secondary" onclick="prevCard()">← Anterior</button><button class="btn" onclick="nextCard()">Siguiente →</button></div><p id="cardCount" style="text-align:center;font-size:12px;margin-top:10px"></p>
+</section>
+<section class="view" id="practice"><div class="eyebrow">PRACTICA A TU RITMO</div><h1>Cuestionarios</h1><p>Crea un pequeño test a partir de tus propios apuntes.</p>
+<div class="card" style="margin-top:16px"><label>Selecciona un tema</label><select id="quizNote"></select><button class="btn" style="width:100%" onclick="startQuiz()">Crear cuestionario</button><div class="notice">El generador inicial crea preguntas de repaso a partir de frases de tus apuntes. Más adelante añadiremos generación avanzada con IA.</div></div><div id="quizArea"></div>
+</section>
+<section class="view" id="progress"><div class="eyebrow">CADA PASO CUENTA</div><h1>Tu progreso</h1><p>Un resumen sencillo de lo que vas construyendo.</p><div class="card" style="margin-top:17px"><div class="row"><div><div class="eyebrow">APUNTES GUARDADOS</div><h1 id="statNotes">0</h1></div><div><div class="eyebrow">TARJETAS CREADAS</div><h1 id="statCards">0</h1></div></div><div class="progress"><span id="statBar" style="width:0%"></span></div><p id="progressText" style="font-size:13px;margin-top:10px">Tu camino empieza cuando quieras.</p></div><div class="section card"><h2>Una idea para hoy</h2><p>Prueba a repasar tres tarjetas o a resumir un concepto con tus propias palabras. Una sesión corta también puede ser útil.</p></div></section>
+</main>
+<nav class="bottom"><button class="nav active" data-view="home" onclick="go('home')"><span>⌂</span>Inicio</button><button class="nav" data-view="notes" onclick="go('notes')"><span>▤</span>Apuntes</button><button class="nav" data-view="cards" onclick="go('cards')"><span>▧</span>Tarjetas</button><button class="nav" data-view="practice" onclick="go('practice')"><span>✓</span>Practicar</button></nav>
+</div><div class="toast" id="toast"></div>
+<script>
+const KEY='studia-v1-data';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"notes":[],"cards":[],"correct":0,"answered":0}');
+let cardIndex=0, quiz=null, quizIndex=0, score=0;
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='cards')renderCard();if(id==='practice')renderNoteSelect()}
+function saveNote(){let title=document.getElementById('noteTitle').value.trim(),subject=document.getElementById('noteSubject').value.trim()||'General',body=document.getElementById('noteBody').value.trim();if(!title||body.length<20){toast('Añade un título y algo más de contenido');return}data.notes.push({id:Date.now(),title,subject,body,created:new Date().toISOString()});['noteTitle','noteSubject','noteBody'].forEach(id=>document.getElementById(id).value='');persist();toast('Apuntes guardados ✨')}
+function renderNotes(){let el=document.getElementById('noteList');el.innerHTML=data.notes.length?'':'<div class="empty"><div class="big">📖</div>Aún no has guardado apuntes.</div>';data.notes.slice().reverse().forEach(n=>{let d=document.createElement('div');d.className='listitem';d.innerHTML='<b>'+esc(n.title)+'</b><small>'+esc(n.subject)+' · '+n.body.trim().split(/\s+/).length+' palabras</small><div style="margin-top:10px"><button class="textbtn" onclick="makeCards('+n.id+')">Crear tarjetas</button>　<button class="textbtn" onclick="removeNote('+n.id+')">Eliminar</button></div>';el.appendChild(d)})}
+function removeNote(id){data.notes=data.notes.filter(n=>n.id!==id);persist();toast('Apunte eliminado')}
+function makeCards(id){let n=data.notes.find(x=>x.id===id);let sentences=n.body.split(/[.!?\n]+/).map(x=>x.trim()).filter(x=>x.length>35);sentences.slice(0,8).forEach(s=>data.cards.push({q:'¿Qué idea importante aparece en "'+n.title+'"?',a:s}));persist();go('cards');toast('Tarjetas preparadas')}
+function addCard(){let q=document.getElementById('cardQ').value.trim(),a=document.getElementById('cardA').value.trim();if(!q||!a){toast('Completa pregunta y respuesta');return}data.cards.push({q,a});document.getElementById('cardQ').value='';document.getElementById('cardA').value='';persist();renderCard();toast('Tarjeta añadida')}
+function renderCard(){let area=document.getElementById('flashArea');if(!data.cards.length){area.innerHTML='<div class="empty"><div class="big">🗂️</div>Crea tu primera tarjeta o genéralas desde tus apuntes.</div>';document.getElementById('cardCount').textContent='0 tarjetas';return}cardIndex=Math.max(0,Math.min(cardIndex,data.cards.length-1));let c=data.cards[cardIndex];area.innerHTML='<div class="flash" onclick="this.classList.toggle(\\'revealed\\')"><div class="question"><span class="pill">PREGUNTA · TOCA PARA GIRAR</span><h2 style="margin-top:18px">'+esc(c.q)+'</h2></div><div class="answer"><span class="pill">RESPUESTA</span><h2 style="margin-top:18px">'+esc(c.a)+'</h2></div></div>';document.getElementById('cardCount').textContent=(cardIndex+1)+' de '+data.cards.length}
+function nextCard(){if(data.cards.length){cardIndex=(cardIndex+1)%data.cards.length;renderCard()}}
+function prevCard(){if(data.cards.length){cardIndex=(cardIndex-1+data.cards.length)%data.cards.length;renderCard()}}
+function renderNoteSelect(){let s=document.getElementById('quizNote');s.innerHTML=data.notes.length?'':'<option value="">Primero guarda unos apuntes</option>';data.notes.forEach(n=>{let o=document.createElement('option');o.value=n.id;o.textContent=n.title;s.appendChild(o)})}
+function startQuiz(){let n=data.notes.find(x=>x.id==document.getElementById('quizNote').value);if(!n){toast('Guarda primero unos apuntes');return}let bits=n.body.split(/[.!?\n]+/).map(x=>x.trim()).filter(x=>x.length>35);if(bits.length<2){toast('Añade más frases a tus apuntes para crear preguntas');return}quiz=bits.slice(0,5).map((b,i)=>({q:'¿Qué idea resume este fragmento de '+n.title+'?',correct:b,opts:shuffle([b,'Es una idea secundaria que no aparece en el texto.','Es una definición diferente al contenido de los apuntes.','No se puede relacionar con el tema.'])}));quizIndex=0;score=0;showQuestion()}
+function showQuestion(){let area=document.getElementById('quizArea');if(!quiz){area.innerHTML='';return}if(quizIndex>=quiz.length){area.innerHTML='<div class="card" style="margin-top:16px;text-align:center"><div style="font-size:42px">🏆</div><h2>¡Has terminado!</h2><h1>'+score+'/'+quiz.length+'</h1><p>Has completado este repaso. Cada intento te ayuda a aprender.</p><button class="btn" style="margin-top:16px" onclick="quiz=null;showQuestion()">Volver a cuestionarios</button></div>';return}let q=quiz[quizIndex];area.innerHTML='<div class="card" style="margin-top:16px"><div class="section-head"><span class="pill">PREGUNTA '+(quizIndex+1)+'/'+quiz.length+'</span><span style="color:var(--gold)">'+score+' aciertos</span></div><div class="progress"><span style="width:'+((quizIndex)/quiz.length*100)+'%"></span></div><h2 style="margin-top:17px">'+esc(q.q)+'</h2><p style="font-size:13px;margin-bottom:10px">Elige la opción que coincide con tus apuntes.</p>'+q.opts.map((o,i)=>'<button class="quiz-option" onclick="answer('+i+')">'+esc(o)+'</button>').join('')+'<div id="feedback"></div></div>'}
+function answer(i){let q=quiz[quizIndex],buttons=document.querySelectorAll('.quiz-option'),correct=q.opts.indexOf(q.correct);buttons.forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});let good=i===correct;if(good)score++;data.answered++;if(good)data.correct++;persist();document.getElementById('feedback').innerHTML='<div class="feedback '+(good?'good':'bad')+'"><b>'+(good?'✓ ¡Muy bien!':'No pasa nada, seguimos aprendiendo.')+'</b><p style="color:var(--text);margin-top:5px">'+(good?'Has identificado la idea correctamente.':'La respuesta que coincide con tus apuntes es: '+esc(q.correct))+'</p><button class="btn small" style="margin-top:12px" onclick="quizIndex++;showQuestion()">'+(quizIndex===quiz.length-1?'Ver resultado':'Siguiente pregunta →')+'</button></div>'}
+function refresh(){document.getElementById('countPill').textContent=data.notes.length+' apuntes';document.getElementById('homeCount').textContent=data.notes.length?data.notes.length+' temas listos para repasar':'Empieza por tu primer apunte';document.getElementById('homeProgress').style.width=Math.min(100,data.notes.length*12)+'%';document.getElementById('statNotes').textContent=data.notes.length;document.getElementById('statCards').textContent=data.cards.length;document.getElementById('statBar').style.width=Math.min(100,data.answered?data.correct/data.answered*100:0)+'%';document.getElementById('progressText').textContent=data.answered?data.correct+' respuestas acertadas de '+data.answered+' intentos.':'Cuando practiques, aquí verás cómo avanzas.';renderNotes()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+refresh();renderCard();renderNoteSelect();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

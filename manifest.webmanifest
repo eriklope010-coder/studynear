@@ -1,0 +1,10 @@
+{
+  "name": "STUDIA AI",
+  "short_name": "STUDIA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171311",
+  "theme_color": "#171311",
+  "description": "Tu espacio personal para aprender mejor.",
+  "icons": []
+}
